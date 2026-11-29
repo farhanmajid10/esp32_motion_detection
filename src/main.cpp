@@ -10,26 +10,20 @@ void setup(){
 
     i2c.begin();
 
-    i2c.pull_low(scl);
-    i2c.pull_low(sda);
-    delay(100);
-    i2c.release(scl);
-    Serial.println(i2c.read_pin(scl));
-    delay(500);
-    i2c.pull_low(scl);
-    Serial.println(i2c.read_pin(scl));
-    delay(500);
-    i2c.pull_low(sda);
-    Serial.println(i2c.read_pin(sda));
-    delay(500);
-    i2c.release(sda);
-    Serial.println(i2c.read_pin(sda));
-    delay(500);
-    i2c.release(scl);
-    Serial.println(i2c.read_pin(scl));
-    delay(500);
-    //sda sequence- high,30,low, 10, high
-    //scl sequence- low,20, high,10,low,
+    //test1
+    Serial.println(i2c.start());
+    Serial.println(i2c.stop());
+
+    //test2
+    Serial.println(i2c.start());
+    Serial.println(i2c.restart());
+    Serial.println(i2c.stop());
+
+    //test3
+    Serial.println(i2c.start());
+    Serial.println(i2c.start());
+    Serial.println(i2c.stop());
+    Serial.println(i2c.stop());
 }
 
 void loop(){

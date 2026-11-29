@@ -17,8 +17,8 @@ public:
     bool restart();
 
 //helper functions:
-    void pull_low(uint8_t pin);
-    void release(uint8_t pin);
+    bool pull_low(uint8_t pin);
+    bool release(uint8_t pin);
     bool read_pin(uint8_t pin);
 
 private:
