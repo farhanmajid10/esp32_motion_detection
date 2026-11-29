@@ -1,5 +1,7 @@
 #pragma once
 
+#include <stdint.h>
+
 class i2c_custom{
 public:
     i2c_custom(uint8_t scl, uint8_t sda);
@@ -13,7 +15,13 @@ public:
     bool read_bit(bool& bit);
     bool begin();
     bool restart();
+
+//helper functions:
+    void pull_low(uint8_t pin);
+    void release(uint8_t pin);
+    bool read_pin(uint8_t pin);
+
 private:
-    uint8_t sda_;
     uint8_t scl_;
+    uint8_t sda_;
 };
