@@ -12,7 +12,7 @@ public:
     int send_byte(uint8_t byte);
     bool read_byte(uint8_t& byte);
     bool write_bit(bool bit);
-    bool read_bit(bool& bit);
+    int read_bit();
     bool begin();
     bool restart();
 

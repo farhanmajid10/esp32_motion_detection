@@ -33,6 +33,31 @@ bool i2c_custom::restart(){
         return false;
     }
 }
+
+bool i2c_custom::write_bit(bool bit){
+    if(!read_pin(scl_)){
+        if(bit){
+            if(!release(sda_)){return false;}
+        }else{
+            if(!pull_low(sda_)){return false;}
+        }
+        return release(scl_) && pull_low(scl_);
+    }else{
+        return false;
+    }   
+}
+int i2c_custom::read_bit(){
+    if(!read_pin(scl_)){
+        release(sda_); // Releasing control for RTC.
+        if(!release(scl_)){return -1;}
+        bool bit = read_pin(sda_);
+        if(!pull_low(scl_)){return -1;}
+        if(bit){return 1;}else{return 0;}
+    }else{
+        return -1;
+    }
+}
+
 bool i2c_custom::write_ack(bool ack){
     return false;
 }
@@ -45,12 +70,7 @@ int i2c_custom::send_byte(uint8_t byte){
 bool i2c_custom::read_byte(uint8_t& byte){
     return false;
 }
-bool i2c_custom::write_bit(bool bit){
-    return false;
-}
-bool i2c_custom::read_bit(bool& bit){
-    return false;
-}
+
 
 
 //helper functions:

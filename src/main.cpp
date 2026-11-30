@@ -11,19 +11,19 @@ void setup(){
     i2c.begin();
 
     //test1
-    Serial.println(i2c.start());
-    Serial.println(i2c.stop());
+    bool start_ = i2c.start();
+    bool write1 = i2c.write_bit(0);
+    int read1 = i2c.read_bit();
+    bool write2 = i2c.write_bit(1);
+    int read2 = i2c.read_bit();
+    bool stop_ = i2c.stop();
 
-    //test2
-    Serial.println(i2c.start());
-    Serial.println(i2c.restart());
-    Serial.println(i2c.stop());
-
-    //test3
-    Serial.println(i2c.start());
-    Serial.println(i2c.start());
-    Serial.println(i2c.stop());
-    Serial.println(i2c.stop());
+    Serial.println(start_);
+    Serial.println(write1);
+    Serial.println(read1);
+    Serial.println(write2);
+    Serial.println(read2);
+    Serial.println(stop_);
 }
 
 void loop(){
