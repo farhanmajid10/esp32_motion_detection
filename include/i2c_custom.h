@@ -9,7 +9,7 @@ public:
     bool stop();
     bool write_ack(bool ack);
     int read_ack();
-    int send_byte(uint8_t byte);
+    bool send_byte(uint8_t byte);
     bool read_byte(uint8_t& byte);
     bool write_bit(bool bit);
     int read_bit();

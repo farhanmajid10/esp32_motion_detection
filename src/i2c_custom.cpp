@@ -59,16 +59,48 @@ int i2c_custom::read_bit(){
 }
 
 bool i2c_custom::write_ack(bool ack){
-    return false;
+    if(!write_bit(!ack)){return false;}
+    release(sda_);
+    return true;
 }
 int i2c_custom::read_ack(){
-    return -1;
+    if(read_pin(scl_)){return -1;}
+    int ack_nack = read_bit();
+    if(ack_nack == -1){return -1;}else if(ack_nack == 0){return 1;}else{return 0;}
 }
-int i2c_custom::send_byte(uint8_t byte){
-    return -1;
+bool i2c_custom::send_byte(uint8_t byte){
+    if(read_pin(scl_)){return false;}
+    uint8_t mask = 0x80;
+    uint8_t byte_send = byte;
+
+    for(int i = 0; i < 8; i++){
+        if(byte_send & mask){
+            if(!write_bit(1)){return false;}
+        }else{
+            if(!write_bit(0)){return false;}
+        }
+        byte_send = byte_send << 1;
+    }
+
+    release(sda_);
+    return true;
 }
 bool i2c_custom::read_byte(uint8_t& byte){
-    return false;
+    if(read_pin(scl_)){return false;}
+    byte = 0;
+
+    for(int i = 0; i < 8; i++){
+        int bit_received = read_bit();
+        if(bit_received == -1){return false;}
+
+        byte = byte << 1;
+
+        if(bit_received){
+            byte = byte + 1;
+        }
+    }
+
+    return true;
 }
 
 

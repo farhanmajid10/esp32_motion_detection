@@ -3,6 +3,8 @@
 
 uint8_t sda = 5, scl = 6;
 i2c_custom i2c(scl, sda);
+uint8_t ctrl_1 = 122;
+uint8_t ctrl_2 = 122;
 
 void setup(){
     Serial.begin(115200);
@@ -11,19 +13,33 @@ void setup(){
     i2c.begin();
 
     //test1
-    bool start_ = i2c.start();
-    bool write1 = i2c.write_bit(0);
-    int read1 = i2c.read_bit();
-    bool write2 = i2c.write_bit(1);
-    int read2 = i2c.read_bit();
-    bool stop_ = i2c.stop();
+    i2c.start();
+    i2c.send_byte(0xA2);
+    int ack1 = i2c.read_ack();
+    i2c.send_byte(0x01);
+    int ack2 = i2c.read_ack();
+    i2c.restart();
+    i2c.send_byte(0xA3);
+    int ack3 = i2c.read_ack();
+    i2c.read_byte(ctrl_1);
+    //i2c.write_ack(1);
+    //i2c.read_byte(ctrl_2);
+    i2c.write_ack(0);//nack
+    i2c.stop();
 
-    Serial.println(start_);
-    Serial.println(write1);
-    Serial.println(read1);
-    Serial.println(write2);
-    Serial.println(read2);
-    Serial.println(stop_);
+    i2c.start();
+    i2c.send_byte(0xA0);
+    int ack = i2c.read_ack();
+    i2c.stop();
+
+
+
+    Serial.println(ack1);
+    Serial.println(ack2);
+    Serial.println(ack3);
+    Serial.println(ctrl_1, BIN);
+    //Serial.println(ctrl_2, BIN);
+    Serial.println(ack);
 }
 
 void loop(){
