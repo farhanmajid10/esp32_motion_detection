@@ -1,6 +1,7 @@
 #pragma once
 
 #include "i2c_custom.h"
+#include <Arduino.h>
 
 class rtc_custom{
 public:
@@ -23,6 +24,15 @@ int8_t get_vl();
 int8_t send_device_address(bool rw);//0 for write and 1 for read.
 int8_t send_register_address();
 int8_t read_registers();//same sequence everytime. can be handled internally.
+void print_registers(void){
+    Serial.println(VL_seconds,BIN);
+    Serial.println(Minutes,BIN);
+    Serial.println(Hours,BIN);
+    Serial.println(Days,BIN);
+    Serial.println(Weekdays,BIN);
+    Serial.println(Century_months, BIN);
+    Serial.println(Years, BIN);
+}
 
 private:
 i2c_custom& i2c_;
@@ -30,7 +40,7 @@ i2c_custom& i2c_;
 //const addresses
 static constexpr uint8_t read_address = 0xA3;
 static constexpr uint8_t write_address = 0xA2;
-static constexpr uint8_t address_to_read = 0x00;
+static constexpr uint8_t address_to_read = 0x02;
 
 //register values;
 uint8_t VL_seconds = 0;

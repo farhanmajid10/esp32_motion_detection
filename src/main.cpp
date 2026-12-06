@@ -12,28 +12,26 @@ void setup(){
     Serial.begin(115200);
     delay(3000); 
 
-    i2c.begin();
+    if(i2c.begin() != 1){
+        Serial.println("I2c init failed.");
+    }else{
+        int begin_result = rtc.begin();
+        Serial.println(begin_result);
+    }
     i2c.start();
     int device_address1 = rtc.send_device_address(0);
-    int readack1 = i2c.read_ack();
     int register_address1 = rtc.send_register_address(); 
-    int readack2 = i2c.read_ack();
     i2c.restart();
     int device_address2 = rtc.send_device_address(1);
-    int readack3 = i2c.read_ack();
-    i2c.read_byte(ctrl_1);
-    i2c.write_ack(0);
+    int8_t read_reg_result = rtc.read_registers();
     i2c.stop();
 
     Serial.println(device_address1);
     Serial.println(register_address1);
     Serial.println(device_address2);
-    Serial.println(readack1);
-    Serial.println(readack2);
-    Serial.println(readack3);
-    Serial.println(ctrl_1, BIN);
+    Serial.println(read_reg_result);
     //Serial.println(ctrl_2, BIN);
-    Serial.println();
+    rtc.print_registers();
 }
 
 void loop(){
