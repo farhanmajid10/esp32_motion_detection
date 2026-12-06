@@ -32,6 +32,16 @@ void setup(){
     Serial.println(read_reg_result);
     //Serial.println(ctrl_2, BIN);
     rtc.print_registers();
+
+    //testing the extraction function:
+    Serial.println(rtc.extract_bits(4, 3, 0xA7));
+    Serial.println(rtc.extract_bits(0, 4, 0xA7));
+    Serial.println(rtc.extract_bits(7, 1, 0xA7));
+    Serial.println(rtc.extract_bits(0, 8, 0xFF));
+    Serial.println(rtc.extract_bits(0, 8, 0x00));
+    Serial.println(rtc.extract_bits(8, 1, 0xA7));
+    Serial.println(rtc.extract_bits(4, 0, 0xA7));
+    Serial.println(rtc.extract_bits(6, 3, 0xA7));
 }
 
 void loop(){

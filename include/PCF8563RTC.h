@@ -34,6 +34,8 @@ void print_registers(void){
     Serial.println(Years, BIN);
 }
 
+int16_t extract_bits(uint8_t start_bit, uint8_t length, uint8_t var);// take bits from var and return them to the uint8_t variable for time and date values.
+
 private:
 i2c_custom& i2c_;
 
@@ -66,7 +68,7 @@ struct rtc_time {
 rtc_time current_time;
 rtc_time temp_time;
 
-uint8_t extract_bits(uint8_t start_bit, uint8_t length, uint8_t var);// take bits from var and return them to the uint8_t variable for time and date values.
+
 
 int8_t extract_seconds();
 int8_t extract_minutes();

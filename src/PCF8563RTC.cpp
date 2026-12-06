@@ -64,7 +64,22 @@ int8_t rtc_custom::get_year(){return 0;}
 int8_t rtc_custom::get_century(){return 0;}
 int8_t rtc_custom::get_vl(){return 0;}
 
-uint8_t rtc_custom::extract_bits(uint8_t start_bit, uint8_t length, uint8_t var){return 0;}// take bits from var and return them to the uint8_t variable for time and date values.
+/*
+start bit can't be over 8.
+start bit + length cannot be greater than 8. Not doing a separate length one since this condition covers that.
+Now I can do something like left shift upto the start bit.
+that would make the desired bits start from bit 0.
+Then I can take 1 and then right shift it up to the length.
+then subtract 1 to get the desired mask.
+*/
+int16_t rtc_custom::extract_bits(uint8_t start_bit, uint8_t length, uint8_t var){
+if(start_bit >= 8){return -12;}
+if(length == 0){return -13;}
+if(start_bit + length > 8){return -14;}
+uint16_t result = var >> start_bit;
+uint16_t mask = (1 << length) - 1;
+return (result & mask);
+}// take bits from var and return them to the int8_t variable for time and date values.
 
 int8_t rtc_custom::extract_seconds(){return 0;}
 int8_t rtc_custom::extract_minutes(){return 0;}
@@ -95,4 +110,7 @@ The most important thing so far when it comes to organizing code and combining f
 -9	Invalid time
 -10	Invalid date
 -11	VL flag set
+-12 start bit invalid
+-13	zero length
+-14	Requested bit field crosses byte boundary
 */
