@@ -15,10 +15,8 @@ int8_t get_seconds();
 int8_t get_minutes();
 int8_t get_hours();
 int8_t get_day();
-int8_t get_weekday();
 int8_t get_month();
 int8_t get_year();
-int8_t get_century();
 int8_t get_vl();
 
 int8_t send_device_address(bool rw);//0 for write and 1 for read.
@@ -29,12 +27,20 @@ void print_registers(void){
     Serial.println(Minutes,BIN);
     Serial.println(Hours,BIN);
     Serial.println(Days,BIN);
-    Serial.println(Weekdays,BIN);
     Serial.println(Century_months, BIN);
     Serial.println(Years, BIN);
 }
+void print_temp_time(){
+    Serial.println(temp_time.second);
+    Serial.println(temp_time.minute);
+    Serial.println(temp_time.hour);
+    Serial.println(temp_time.day);
+    Serial.println(temp_time.month);
+    Serial.println(temp_time.year);
+    Serial.println(temp_time.vl);
+}
 
-int16_t extract_bits(uint8_t start_bit, uint8_t length, uint8_t var);// take bits from var and return them to the uint8_t variable for time and date values.
+
 
 private:
 i2c_custom& i2c_;
@@ -59,25 +65,21 @@ struct rtc_time {
     uint8_t minute = 0;
     uint8_t hour = 0;
     uint8_t day = 0;
-    uint8_t weekday = 0;
     uint8_t month = 0;
     uint8_t year = 0;
     bool vl = 0;
-    bool century = 0;
 };
 rtc_time current_time;
 rtc_time temp_time;
 
-
+int16_t extract_bits(uint8_t start_bit, uint8_t length, uint8_t var);// take bits from var and return them to the uint8_t variable for time and date values.
 
 int8_t extract_seconds();
 int8_t extract_minutes();
 int8_t extract_hours();
 int8_t extract_day();
-int8_t extract_weekday();
 int8_t extract_month();
 int8_t extract_year();
-int8_t extract_century();
 int8_t extract_vl();
 
 int8_t validate_time();

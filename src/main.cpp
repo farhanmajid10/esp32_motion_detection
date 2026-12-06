@@ -18,7 +18,15 @@ void setup(){
         int begin_result = rtc.begin();
         Serial.println(begin_result);
     }
-    i2c.start();
+
+}
+
+void loop(){
+
+}
+
+/*
+i2c.start();
     int device_address1 = rtc.send_device_address(0);
     int register_address1 = rtc.send_register_address(); 
     i2c.restart();
@@ -42,8 +50,15 @@ void setup(){
     Serial.println(rtc.extract_bits(8, 1, 0xA7));
     Serial.println(rtc.extract_bits(4, 0, 0xA7));
     Serial.println(rtc.extract_bits(6, 3, 0xA7));
-}
+*/
 
-void loop(){
-
-}
+/*
+    Serial.println(rtc.extract_seconds());
+    rtc.extract_minutes();
+    rtc.extract_hours();
+    rtc.extract_day();
+    Serial.println(rtc.extract_month());
+    Serial.println(rtc.extract_year());
+    rtc.extract_vl();
+    //rtc.print_temp_time();
+*/

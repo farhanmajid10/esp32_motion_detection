@@ -58,20 +58,10 @@ int8_t rtc_custom::get_seconds(){return 0;}
 int8_t rtc_custom::get_minutes(){return 0;}
 int8_t rtc_custom::get_hours(){return 0;}
 int8_t rtc_custom::get_day(){return 0;}
-int8_t rtc_custom::get_weekday(){return 0;}
 int8_t rtc_custom::get_month(){return 0;}
 int8_t rtc_custom::get_year(){return 0;}
-int8_t rtc_custom::get_century(){return 0;}
 int8_t rtc_custom::get_vl(){return 0;}
 
-/*
-start bit can't be over 8.
-start bit + length cannot be greater than 8. Not doing a separate length one since this condition covers that.
-Now I can do something like left shift upto the start bit.
-that would make the desired bits start from bit 0.
-Then I can take 1 and then right shift it up to the length.
-then subtract 1 to get the desired mask.
-*/
 int16_t rtc_custom::extract_bits(uint8_t start_bit, uint8_t length, uint8_t var){
 if(start_bit >= 8){return -12;}
 if(length == 0){return -13;}
@@ -81,19 +71,113 @@ uint16_t mask = (1 << length) - 1;
 return (result & mask);
 }// take bits from var and return them to the int8_t variable for time and date values.
 
-int8_t rtc_custom::extract_seconds(){return 0;}
-int8_t rtc_custom::extract_minutes(){return 0;}
-int8_t rtc_custom::extract_hours(){return 0;}
-int8_t rtc_custom::extract_day(){return 0;}
-int8_t rtc_custom::extract_weekday(){return 0;}
-int8_t rtc_custom::extract_month(){return 0;}
-int8_t rtc_custom::extract_year(){return 0;}
-int8_t rtc_custom::extract_century(){return 0;}
-int8_t rtc_custom::extract_vl(){return 0;}
+//VL_seconds, temp_time.second, 
+int8_t rtc_custom::extract_seconds(){
+    int16_t ones = extract_bits(0, 4, VL_seconds);//ones place.
+    if(ones < 0){
+        return ones;
+    }
+    int16_t tens = extract_bits(4, 3, VL_seconds);//tens place.
+    if(tens < 0){
+        return tens;
+    }
+    if((ones > 9) || (tens > 9)){
+        return -8;
+    }
+    temp_time.second = (uint8_t)((tens * 10) + ones);
+    return 1;
+}
+int8_t rtc_custom::extract_minutes(){
+    int16_t ones = extract_bits(0, 4, Minutes);//ones place.
+    if(ones < 0){
+        return ones;
+    }
+    int16_t tens = extract_bits(4, 3, Minutes);//tens place.
+    if(tens < 0){
+        return tens;
+    }
+    if((ones > 9) || (tens > 9)){
+        return -8;
+    }
+    temp_time.minute = (uint8_t)((tens * 10) + ones);
+    return 1;
+}
+int8_t rtc_custom::extract_hours(){
+    int16_t ones = extract_bits(0, 4, Hours);//ones place.
+    if(ones < 0){
+        return ones;
+    }
+    int16_t tens = extract_bits(4, 2, Hours);//tens place.
+    if(tens < 0){
+        return tens;
+    }
+    if((ones > 9) || (tens > 9)){
+        return -8;
+    }
+    temp_time.hour = (uint8_t)((tens * 10) + ones);
+    return 1;
+}
+int8_t rtc_custom::extract_day(){
+    int16_t ones = extract_bits(0, 4, Days);//ones place.
+    if(ones < 0){
+        return ones;
+    }
+    int16_t tens = extract_bits(4, 2, Days);//tens place.
+    if(tens < 0){
+        return tens;
+    }
+    if((ones > 9) || (tens > 9)){
+        return -8;
+    }
+    temp_time.day = (uint8_t)((tens * 10) + ones);
+    return 1;
+}
+int8_t rtc_custom::extract_month(){
+    int16_t ones = extract_bits(0, 4, Century_months);//ones place.
+    if(ones < 0){
+        return ones;
+    }
+    int16_t tens = extract_bits(4, 1, Century_months);//tens place.
+    if(tens < 0){
+        return tens;
+    }
+    if((ones > 9) || (tens > 9)){
+        return -8;
+    }
+    temp_time.month = (uint8_t)((tens * 10) + ones);
+    return 1;
+}
+int8_t rtc_custom::extract_year(){
+    int16_t ones = extract_bits(0, 4, Years);//ones place.
+    if(ones < 0){
+        return ones;
+    }
+    int16_t tens = extract_bits(4, 4, Years);//tens place.
+    if(tens < 0){
+        return tens;
+    }
+    if((ones > 9) || (tens > 9)){
+        return -8;
+    }
+    temp_time.year = (uint8_t)((tens * 10) + ones);
+    return 1;
+}
+int8_t rtc_custom::extract_vl(){
+    int16_t vl_ = extract_bits(7, 1, VL_seconds);//ones place.
+    if(vl_ < 0){
+        return vl_;
+    }
+    temp_time.vl = vl_;
+    return 1;
+}
 
-int8_t rtc_custom::validate_time(){return 0;}
+int8_t rtc_custom::validate_time(){
+return 0;
+}
 
-void rtc_custom::update_display_values(){return;};//current_time = temp_time.
+void rtc_custom::update_display_values(){
+    current_time = temp_time;
+};//current_time = temp_time.
 
 /*
 The most important thing so far when it comes to organizing code and combining functions together.
